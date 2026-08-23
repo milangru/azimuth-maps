@@ -161,9 +161,47 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // === PREUZIMANJE GPS KOORDINATA IZ BROWSERA ===
+    function useMyLocation() {
+        if (!navigator.geolocation) {
+            alert("Your browser doesn't support geolocation.");
+            return;
+        }
+
+        const gpsBtn = document.getElementById("gpsBtn");
+        const originalText = gpsBtn.innerText;
+        gpsBtn.disabled = true;
+        gpsBtn.innerText = "…";
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const lat = position.coords.latitude.toFixed(6);
+                const lon = position.coords.longitude.toFixed(6);
+                document.getElementById("start").value = lat + " " + lon;
+                gpsBtn.disabled = false;
+                gpsBtn.innerText = originalText;
+            },
+            (error) => {
+                let msg = "Couldn't get your location.";
+                if (error.code === error.PERMISSION_DENIED) {
+                    msg = "Location access denied. Allow location permission and try again.";
+                } else if (error.code === error.POSITION_UNAVAILABLE) {
+                    msg = "Location unavailable.";
+                } else if (error.code === error.TIMEOUT) {
+                    msg = "Location request timed out.";
+                }
+                alert(msg);
+                gpsBtn.disabled = false;
+                gpsBtn.innerText = originalText;
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+    }
+
     // Povezivanje komandi sa HTML elementima
     document.getElementById("drawBtn").addEventListener("click", drawLines);
     document.getElementById("shareBtn").addEventListener("click", shareLink);
+    document.getElementById("gpsBtn").addEventListener("click", useMyLocation);
 
     ["start","angles","distance"].forEach(id => {
         document.getElementById(id).addEventListener("keypress", e => {
