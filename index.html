@@ -35,6 +35,14 @@
             display: flex;
             gap: 15px;
         }
+        .btn-area input {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 0;
+        }
+        .btn-area button#gpsBtn {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>    
@@ -43,7 +51,10 @@
 
 <div id="controls">
     <label>Start Point (lat, lon):</label>
-    <input type="text" id="start" placeholder="45.238366 19.842254">
+    <div class="btn-area">
+        <input type="text" id="start" placeholder="45.238366 19.842254">
+        <button id="gpsBtn" type="button" title="Use my location" style="background:#6c757d; flex:0 0 auto; width:auto; padding:8px 12px;">📍</button>
+    </div>
     <label>Angles (comma separated):</label>
     <input type="text" id="angles" placeholder="40, 120, 250">
     <label>Distance (meters, optional):</label>
