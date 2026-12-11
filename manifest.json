@@ -1,38 +1,35 @@
 {
-  "name": "Azimuth Maps &amp; Field Tools",
-  "short_name": "Azimuth Maps",
-  "description": "Crtanje azimuta na mapi i brzi pristup izveštajima instalacije",
-  "start_url": "/azimuth-maps/",
-  "scope": "/azimuth-maps/",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#283a4a",
-  "theme_color": "#283a4a",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "categories": [
-    "network",
-    "networking"
-  ]
-  "screenshots" : [
-  {
-    "src": "screenshot.jpeg",
-    "sizes": "720x1280",
-    "type": "image/jpeg",
-    "platform": "narrow"
-  }
-],
-"id": "1236784567654"
+    "name": "Azimuth Maps & Field Tools",
+    "short_name": "Azimuth Maps",
+    "description": "Crtanje azimuta na mapi i brzi pristup izveštajima instalacije",
+    "start_url": "/azimuth-maps/",
+    "scope": "/azimuth-maps/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#283a4a",
+    "theme_color": "#283a4a",
+    "icons": [
+        {
+            "src": "./icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "./icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["network", "networking"],
+    "screenshots": [
+        {
+            "src": "screenshot.jpeg",
+            "sizes": "720x1280",
+            "type": "image/jpeg",
+            "form_factor": "narrow"
+        }
+    ],
+    "id": "/azimuth-maps/"
 }
