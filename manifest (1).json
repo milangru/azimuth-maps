@@ -28,7 +28,7 @@
   ]
   "screenshots" : [
   {
-    "src": "screenshot.jpg",
+    "src": "screenshot.jpeg",
     "sizes": "720x1280",
     "type": "image/jpg",
     "platform": "narrow"
