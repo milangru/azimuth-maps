@@ -238,9 +238,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                const lat = position.coords.latitude.toFixed(6);
-                const lon = position.coords.longitude.toFixed(6);
+                const latNum = position.coords.latitude;
+                const lonNum = position.coords.longitude;
+                const lat = latNum.toFixed(6);
+                const lon = lonNum.toFixed(6);
+
                 document.getElementById("start").value = lat + " " + lon;
+
+                // Pomeri mapu na dobijenu poziciju
+                map.setView([latNum, lonNum], Math.max(map.getZoom(), 17));
+
+                // Ako su uglovi već upisani, odmah nacrtaj azimute; u suprotnom samo postavi marker
+                const anglesVal = document
+                    .getElementById("angles")
+                    .value.trim();
+                if (anglesVal) {
+                    drawLines();
+                } else {
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([latNum, lonNum]).addTo(map);
+                }
+
                 gpsBtn.disabled = false;
                 gpsBtn.innerText = originalText;
             },
