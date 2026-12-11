@@ -30,7 +30,7 @@
   {
     "src": "screenshot.jpeg",
     "sizes": "720x1280",
-    "type": "image/jpg",
+    "type": "image/jpeg",
     "platform": "narrow"
   }
 ],
