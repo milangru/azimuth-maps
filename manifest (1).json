@@ -28,7 +28,7 @@
             "src": "screenshot.jpeg",
             "sizes": "720x1280",
             "type": "image/jpeg",
-            "platform": "narrow"
+            "form_factor": "narrow"
         }
     ],
     "id": "1236784567654"
