@@ -1,5 +1,5 @@
-const APP_CACHE = "azimuth-app-v2";
-const TILE_CACHE = "azimuth-tiles-v2";
+const APP_CACHE = "azimuth-app-v3";
+const TILE_CACHE = "azimuth-tiles-v3";
 
 const CORE_ASSETS = [
     "./",
